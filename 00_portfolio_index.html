@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Copywriting Portfolio — Selected Work</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f4f0e8;
+    --paper: #fafaf5;
+    --ink: #1a1a1a;
+    --ink-soft: #3d3d3d;
+    --muted: #767065;
+    --rule: #c8c0ad;
+    --accent: #a8431a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    background-image:
+      radial-gradient(ellipse at top, #ede4ce 0%, transparent 50%),
+      radial-gradient(ellipse at bottom right, #d8c8a8 0%, transparent 50%);
+    background-attachment: fixed;
+    font-family: 'Inter', sans-serif;
+    color: var(--ink);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  .container { max-width: 1200px; margin: 0 auto; padding: 80px 5%; }
+
+  /* Header */
+  .header {
+    text-align: center;
+    margin-bottom: 80px;
+    position: relative;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 30px;
+  }
+  .eyebrow::before, .eyebrow::after {
+    content: '';
+    width: 30px;
+    height: 1px;
+    background: var(--accent);
+  }
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: 88px;
+    line-height: 0.95;
+    color: var(--ink);
+    letter-spacing: -0.03em;
+    margin-bottom: 20px;
+  }
+  h1 .italic {
+    font-style: italic;
+    color: var(--accent);
+    font-weight: 300;
+  }
+  .deck {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 22px;
+    color: var(--muted);
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.5;
+  }
+
+  /* Tag strip */
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 36px;
+  }
+  .tag {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    color: var(--ink-soft);
+    padding: 6px 14px;
+    border-radius: 100px;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  /* Section heading */
+  .section-head {
+    margin: 60px 0 36px;
+    display: flex;
+    align-items: baseline;
+    gap: 18px;
+  }
+  .section-head h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 32px;
+    letter-spacing: -0.01em;
+  }
+  .section-head .rule {
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
+  .section-head .count {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    color: var(--muted);
+    font-size: 16px;
+  }
+
+  /* Work grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+  }
+  .work {
+    background: var(--paper);
+    border-radius: 8px;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid var(--rule);
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 2px 0 var(--rule);
+  }
+  .work:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px -10px rgba(0,0,0,0.15), 0 4px 0 var(--accent);
+    border-color: var(--accent);
+  }
+
+  .work-preview {
+    aspect-ratio: 16/9;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--rule);
+  }
+  .work-preview svg { width: 100%; height: 100%; display: block; }
+
+  .work-body {
+    padding: 24px 28px 28px;
+  }
+  .work-kind {
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .work-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 1.2;
+    color: var(--ink);
+    margin-bottom: 10px;
+    letter-spacing: -0.01em;
+  }
+  .work-desc {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+  }
+  .work-meta {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    padding-top: 14px;
+    border-top: 1px solid #e8e0cc;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .work-meta .arrow {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--accent);
+    transition: gap 0.2s;
+  }
+  .work:hover .arrow { gap: 12px; }
+
+  /* Closing */
+  .closing {
+    margin-top: 100px;
+    padding-top: 60px;
+    border-top: 1px solid var(--rule);
+    text-align: center;
+  }
+  .closing-mark {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 32px;
+    color: var(--ink);
+    font-weight: 400;
+    line-height: 1.4;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+  .closing-mark .accent { color: var(--accent); }
+  .closing-sig {
+    margin-top: 30px;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  @media (max-width: 800px) {
+    .container { padding: 50px 5%; }
+    h1 { font-size: 52px; }
+    .deck { font-size: 18px; }
+    .grid { grid-template-columns: 1fr; gap: 24px; }
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <p class="eyebrow">Copywriting · Selected Work</p>
+      <h1>Words that <span class="italic">move</span> people.</h1>
+      <p class="deck">Financial services copy that builds trust, drives action, and speaks to real people — from fraud awareness to auto lending to community events.</p>
+      <div class="tags">
+        <span class="tag">Email Marketing</span>
+        <span class="tag">Content &amp; Editorial</span>
+        <span class="tag">Fraud Education</span>
+        <span class="tag">Conversational Scripts</span>
+        <span class="tag">Blog &amp; Long-form</span>
+      </div>
+    </header>
+
+    <div class="section-head">
+      <h2>Selected Work</h2>
+      <div class="rule"></div>
+      <p class="count">Six pieces</p>
+    </div>
+
+    <div class="grid">
+      <!-- 1. Garden Party -->
+      <a href="01_garden_party_email.html" class="work">
+        <div class="work-preview">
+          <svg viewBox="0 0 400 225" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fdf6f7"/>
+                <stop offset="100%" stop-color="#f1ddc4"/>
+              </linearGradient>
+            </defs>
+            <rect width="400" height="225" fill="url(#bg1)"/>
+            <!-- Blossoms -->
+            <g transform="translate(60, 70)">
+              <g>
+                <ellipse cx="0" cy="-20" rx="14" ry="22" fill="#f7d2da"/>
+                <ellipse cx="22" cy="-6" rx="14" ry="22" fill="#f0a8b6" transform="rotate(72 22 -6)"/>
+                <ellipse cx="14" cy="20" rx="14" ry="22" fill="#f7d2da" transform="rotate(144 14 20)"/>
+                <ellipse cx="-14" cy="20" rx="14" ry="22" fill="#f0a8b6" transform="rotate(216 -14 20)"/>
+                <ellipse cx="-22" cy="-6" rx="14" ry="22" fill="#f7d2da" transform="rotate(288 -22 -6)"/>
+                <circle cx="0" cy="0" r="6" fill="#c89b3c"/>
+              </g>
+            </g>
+            <g transform="translate(340, 50) scale(0.7)">
+              <g>
+                <ellipse cx="0" cy="-20" rx="14" ry="22" fill="#fbe9ec"/>
+                <ellipse cx="22" cy="-6" rx="14" ry="22" fill="#f7d2da" transform="rotate(72 22 -6)"/>
+                <ellipse cx="14" cy="20" rx="14" ry="22" fill="#fbe9ec" transform="rotate(144 14 20)"/>
+                <ellipse cx="-14" cy="20" rx="14" ry="22" fill="#f7d2da" transform="rotate(216 -14 20)"/>
+                <ellipse cx="-22" cy="-6" rx="14" ry="22" fill="#fbe9ec" transform="rotate(288 -22 -6)"/>
+                <circle cx="0" cy="0" r="6" fill="#c89b3c"/>
+              </g>
+            </g>
+            <text x="200" y="130" font-family="Fraunces, serif" font-size="28" font-weight="500" text-anchor="middle" fill="#2a2520">Garden Party</text>
+            <text x="200" y="155" font-family="Fraunces, serif" font-style="italic" font-size="16" text-anchor="middle" fill="#b84864">at PenFed Plaza</text>
+            <text x="200" y="190" font-family="Inter, sans-serif" font-size="10" letter-spacing="3" text-anchor="middle" fill="#003a70" font-weight="600">YOU'RE INVITED</text>
+          </svg>
+        </div>
+        <div class="work-body">
+          <p class="work-kind">Email · Event Marketing</p>
+          <h3 class="work-title">Garden Party at PenFed Plaza</h3>
+          <p class="work-desc">A warm, community-forward email invitation celebrating cherry blossom season — balancing brand voice with neighborhood energy.</p>
+          <div class="work-meta">
+            <span>Email Copy</span>
+            <span>·</span>
+            <span>Event Activation</span>
+            <span class="arrow">View piece →</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- 2. Fraud Awareness -->
+      <a href="02_fraud_awareness_email.html" class="work">
+        <div class="work-preview">
+          <svg viewBox="0 0 400 225" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#051a30"/>
+                <stop offset="100%" stop-color="#0a2540"/>
+              </linearGradient>
+            </defs>
+            <rect width="400" height="225" fill="url(#bg2)"/>
+            <!-- Grid pattern -->
+            <g opacity="0.1">
+              <line x1="0" y1="60" x2="400" y2="60" stroke="white"/>
+              <line x1="0" y1="120" x2="400" y2="120" stroke="white"/>
+              <line x1="0" y1="180" x2="400" y2="180" stroke="white"/>
+              <line x1="100" y1="0" x2="100" y2="225" stroke="white"/>
+              <line x1="200" y1="0" x2="200" y2="225" stroke="white"/>
+              <line x1="300" y1="0" x2="300" y2="225" stroke="white"/>
+            </g>
+            <!-- Alert glow -->
+            <circle cx="320" cy="60" r="80" fill="#f59e0b" opacity="0.25"/>
+            <!-- Alert pulse -->
+            <circle cx="50" cy="40" r="6" fill="#ffd84d"/>
+            <text x="70" y="44" font-family="Inter, sans-serif" font-size="10" fill="#ffd84d" font-weight="600" letter-spacing="2">FRAUD WATCH</text>
+            <text x="200" y="115" font-family="DM Serif Display, serif" font-size="26" text-anchor="middle" fill="white">Catch a scam</text>
+            <text x="200" y="145" font-family="DM Serif Display, serif" font-style="italic" font-size="22" text-anchor="middle" fill="#ffd84d">before</text>
+            <text x="200" y="170" font-family="DM Serif Display, serif" font-size="22" text-anchor="middle" fill="white">it catches you.</text>
+          </svg>
+        </div>
+        <div class="work-body">
+          <p class="work-kind">Email · Fraud Education</p>
+          <h3 class="work-title">Do You Know How to Catch a Scam?</h3>
+          <p class="work-desc">A consumer-facing fraud education email that turns anxiety into action — clear, empowering, and written for real people in stressful moments.</p>
+          <div class="work-meta">
+            <span>Email Copy</span>
+            <span>·</span>
+            <span>Member Protection</span>
+            <span class="arrow">View piece →</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- 3. Remote Access Newsletter -->
+      <a href="03_remote_access_newsletter.html" class="work">
+        <div class="work-preview">
+          <svg viewBox="0 0 400 225" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="225" fill="#f5f1e8"/>
+            <!-- Top rule -->
+            <line x1="40" y1="35" x2="360" y2="35" stroke="#161616" stroke-width="2"/>
+            <text x="200" y="62" font-family="Playfair Display, serif" font-size="22" font-weight="700" text-anchor="middle" fill="#161616">The Member Dispatch</text>
+            <text x="200" y="78" font-family="Playfair Display, serif" font-style="italic" font-size="11" text-anchor="middle" fill="#6f6a5e">Curated guidance for protecting what matters most.</text>
+            <line x1="40" y1="92" x2="360" y2="92" stroke="#161616" stroke-width="1"/>
+            <!-- Headline -->
+            <text x="40" y="125" font-family="Inter, sans-serif" font-size="9" letter-spacing="3" fill="#b8341c" font-weight="600">FRAUD AWARENESS</text>
+            <text x="40" y="155" font-family="Playfair Display, serif" font-size="20" font-weight="700" fill="#161616">Remote Access Scams</text>
+            <text x="40" y="178" font-family="Playfair Display, serif" font-style="italic" font-size="16" fill="#6f6a5e">— and how to protect yourself.</text>
+            <!-- Mock columns -->
+            <g opacity="0.4">
+              <rect x="40" y="195" width="140" height="2" fill="#6f6a5e"/>
+              <rect x="40" y="202" width="120" height="2" fill="#6f6a5e"/>
+              <rect x="220" y="195" width="140" height="2" fill="#6f6a5e"/>
+              <rect x="220" y="202" width="100" height="2" fill="#6f6a5e"/>
+            </g>
+          </svg>
+        </div>
+        <div class="work-body">
+          <p class="work-kind">Newsletter · Consumer Education</p>
+          <h3 class="work-title">Remote Access Scams — and how to protect yourself</h3>
+          <p class="work-desc">A fraud-prevention newsletter piece that explains a complex threat in plain language — urgent without being alarmist, protective without being preachy.</p>
+          <div class="work-meta">
+            <span>Newsletter</span>
+            <span>·</span>
+            <span>Editorial</span>
+            <span class="arrow">View piece →</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- 4. Auto Lending Blog -->
+      <a href="04_auto_lending_blog.html" class="work">
+        <div class="work-preview">
+          <svg viewBox="0 0 400 225" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="bg4" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fafaf7"/>
+                <stop offset="100%" stop-color="#f3f0e8"/>
+              </linearGradient>
+              <linearGradient id="card4" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#002a5c"/>
+                <stop offset="100%" stop-color="#1a4a85"/>
+              </linearGradient>
+            </defs>
+            <rect width="400" height="225" fill="url(#bg4)"/>
+            <!-- Mock card with car -->
+            <rect x="260" y="30" width="110" height="165" fill="url(#card4)" rx="4"/>
+            <!-- Sun -->
+            <circle cx="335" cy="65" r="20" fill="#c08b32" opacity="0.5"/>
+            <!-- Car -->
+            <g transform="translate(280, 130)">
+              <path d="M 5 25 L 12 12 L 22 10 L 60 10 L 70 12 L 78 25 L 78 35 L 5 35 Z" fill="white"/>
+              <rect x="22" y="14" width="20" height="11" fill="#002a5c" rx="1"/>
+              <rect x="46" y="14" width="20" height="11" fill="#002a5c" rx="1"/>
+              <circle cx="22" cy="35" r="6" fill="#0e1726"/>
+              <circle cx="62" cy="35" r="6" fill="#0e1726"/>
+            </g>
+            <!-- Road -->
+            <line x1="270" y1="180" x2="370" y2="180" stroke="#c08b32" stroke-width="2" stroke-dasharray="4,4"/>
+            <!-- Text -->
+            <text x="30" y="60" font-family="Inter, sans-serif" font-size="9" letter-spacing="3" fill="#c08b32" font-weight="600">AUTO LENDING</text>
+            <text x="30" y="95" font-family="Cormorant Garamond, serif" font-size="20" font-weight="500" fill="#0e1726">Why buying your car</text>
+            <text x="30" y="118" font-family="Cormorant Garamond, serif" font-size="20" font-weight="500" fill="#0e1726">with PenFed can make</text>
+            <text x="30" y="141" font-family="Cormorant Garamond, serif" font-style="italic" font-size="18" font-weight="400" fill="#c08b32">all the difference.</text>
+            <line x1="30" y1="155" x2="80" y2="155" stroke="#c08b32" stroke-width="2"/>
+            <text x="30" y="180" font-family="Inter, sans-serif" font-size="9" fill="#6b7280">PenFed Editorial · 8 min read</text>
+          </svg>
+        </div>
+        <div class="work-body">
+          <p class="work-kind">Blog Post · Acquisition Content</p>
+          <h3 class="work-title">Why Buying Your Car with PenFed Can Make All the Difference</h3>
+          <p class="work-desc">A persuasive but non-salesy blog post repositioning credit union financing as a strategic advantage — built on clarity, not pressure.</p>
+          <div class="work-meta">
+            <span>Long-form</span>
+            <span>·</span>
+            <span>Editorial</span>
+            <span class="arrow">View piece →</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- 5. Spring & Summer -->
+      <a href="05_spring_summer_script.html" class="work">
+        <div class="work-preview">
+          <svg viewBox="0 0 400 225" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="bg5" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#d4e8b8"/>
+                <stop offset="100%" stop-color="#fce4b5"/>
+              </linearGradient>
+            </defs>
+            <rect width="400" height="225" fill="url(#bg5)"/>
+            <!-- Sun -->
+            <circle cx="340" cy="40" r="50" fill="#f4c552" opacity="0.5"/>
+            <!-- Leaf 1 -->
+            <g transform="translate(60, 160) rotate(-20)">
+              <path d="M 0 0 Q -8 -25 8 -45 Q 30 -55 50 -42 Q 60 -25 45 -10 Q 25 5 0 0 Z" fill="#9bc55e"/>
+            </g>
+            <g transform="translate(310, 160) rotate(30) scale(0.6)">
+              <path d="M 0 0 Q -8 -25 8 -45 Q 30 -55 50 -42 Q 60 -25 45 -10 Q 25 5 0 0 Z" fill="#88b554"/>
+            </g>
+            <text x="200" y="100" font-family="Caveat, cursive" font-size="20" font-weight="700" text-anchor="middle" fill="#4a7028">Car Ownership Series · Part 1</text>
+            <text x="200" y="135" font-family="Fraunces, serif" font-size="26" font-weight="500" text-anchor="middle" fill="#1f2e1c">Car Maintenance</text>
+            <text x="200" y="160" font-family="Fraunces, serif" font-style="italic" font-size="22" font-weight="400" text-anchor="middle" fill="#c47a18">spring &amp; summer.</text>
+          </svg>
+        </div>
+        <div class="work-body">
+          <p class="work-kind">Script · Member Education</p>
+          <h3 class="work-title">Car Maintenance by Season: Spring &amp; Summer</h3>
+          <p class="work-desc">A friendly, informative script covering seasonal vehicle care — structured for clarity, conversational in tone, approachable for any car owner.</p>
+          <div class="work-meta">
+            <span>Conversational Script</span>
+            <span>·</span>
+            <span>Series Part 1</span>
+            <span class="arrow">View piece →</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- 6. Fall & Winter -->
+      <a href="06_fall_winter_script.html" class="work">
+        <div class="work-preview">
+          <svg viewBox="0 0 400 225" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="bg6" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#e8d5b8"/>
+                <stop offset="100%" stop-color="#cad9e6"/>
+              </linearGradient>
+            </defs>
+            <rect width="400" height="225" fill="url(#bg6)"/>
+            <!-- Sun -->
+            <circle cx="340" cy="40" r="40" fill="#d98c3c" opacity="0.4"/>
+            <!-- Maple leaf -->
+            <g transform="translate(80, 165) rotate(-15) scale(0.6)">
+              <path d="M 50 10 L 60 30 L 80 25 L 70 45 L 90 50 L 70 60 L 80 80 L 60 75 L 55 95 L 50 80 L 45 95 L 40 75 L 20 80 L 30 60 L 10 50 L 30 45 L 20 25 L 40 30 Z" fill="#b8551f"/>
+            </g>
+            <!-- Snowflake -->
+            <g transform="translate(320, 170) scale(0.4)" stroke="#2d4a68" stroke-width="5" stroke-linecap="round">
+              <line x1="0" y1="-30" x2="0" y2="30"/>
+              <line x1="-30" y1="0" x2="30" y2="0"/>
+              <line x1="-21" y1="-21" x2="21" y2="21"/>
+              <line x1="21" y1="-21" x2="-21" y2="21"/>
+            </g>
+            <text x="200" y="100" font-family="Caveat, cursive" font-size="20" font-weight="700" text-anchor="middle" fill="#2d4a68">Car Ownership Series · Part 2</text>
+            <text x="200" y="135" font-family="Fraunces, serif" font-size="26" font-weight="500" text-anchor="middle" fill="#1c2433">Car Maintenance</text>
+            <text x="200" y="160" font-family="Fraunces, serif" font-style="italic" font-size="22" font-weight="400" text-anchor="middle" fill="#8a3d10">fall &amp; winter.</text>
+          </svg>
+        </div>
+        <div class="work-body">
+          <p class="work-kind">Script · Member Education</p>
+          <h3 class="work-title">Car Maintenance by Season: Fall &amp; Winter</h3>
+          <p class="work-desc">A companion piece to the spring/summer guide — consistent voice, season-specific advice, built to reassure and inform.</p>
+          <div class="work-meta">
+            <span>Conversational Script</span>
+            <span>·</span>
+            <span>Series Part 2</span>
+            <span class="arrow">View piece →</span>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <div class="closing">
+      <p class="closing-mark">Great copy starts with <span class="accent">understanding people.</span></p>
+      <p class="closing-sig">— Copywriting Portfolio</p>
+    </div>
+  </div>
+</body>
+</html>

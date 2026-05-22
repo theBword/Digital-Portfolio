@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Car Maintenance by Season: Fall & Winter — PenFed</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #eaf0f5;
+    --paper: #ffffff;
+    --ink: #1c2433;
+    --ink-soft: #36404f;
+    --muted: #6b7280;
+    --fall: #b8551f;
+    --fall-deep: #8a3d10;
+    --winter: #4a6b8c;
+    --winter-deep: #2d4a68;
+    --rust: #c46b35;
+    --frost: #d6e4ee;
+    --cream: #f4ece0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    background-image:
+      radial-gradient(circle at 0% 0%, #e8d5b8 0%, transparent 40%),
+      radial-gradient(circle at 100% 100%, #cad9e6 0%, transparent 40%);
+    font-family: 'Inter', sans-serif;
+    color: var(--ink);
+    padding: 40px 20px;
+    min-height: 100vh;
+  }
+
+  .caption {
+    max-width: 880px;
+    margin: 0 auto 24px;
+    color: var(--ink-soft);
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 14px;
+    text-align: center;
+    opacity: 0.75;
+  }
+
+  .page {
+    max-width: 880px;
+    margin: 0 auto;
+    background: var(--paper);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 30px 80px -20px rgba(45, 74, 104, 0.25);
+    position: relative;
+  }
+
+  /* Header */
+  .header {
+    position: relative;
+    padding: 50px 60px 80px;
+    background: linear-gradient(160deg, #e8d5b8 0%, #cad9e6 100%);
+    overflow: hidden;
+  }
+  /* Low autumn sun */
+  .header::before {
+    content: '';
+    position: absolute;
+    top: 40px;
+    right: -50px;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, #d98c3c 0%, #d98c3c 25%, transparent 60%);
+    border-radius: 50%;
+    opacity: 0.35;
+  }
+  /* Snowflakes */
+  .flake {
+    position: absolute;
+    pointer-events: none;
+  }
+  .flake-1 { top: 100px; right: 60px; width: 28px; opacity: 0.7; }
+  .flake-2 { bottom: 50px; right: 180px; width: 18px; opacity: 0.5; }
+  .flake-3 { bottom: 100px; right: 30px; width: 22px; opacity: 0.6; }
+  /* Fall leaves */
+  .leaf {
+    position: absolute;
+    pointer-events: none;
+  }
+  .leaf-1 { bottom: 20px; left: 40px; width: 70px; transform: rotate(-15deg); opacity: 0.75; }
+  .leaf-2 { top: 60px; left: 200px; width: 35px; transform: rotate(30deg); opacity: 0.6; }
+  .leaf-3 { bottom: 60px; left: 280px; width: 45px; transform: rotate(-40deg); opacity: 0.65; }
+
+  .series-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Caveat', cursive;
+    font-size: 22px;
+    color: var(--winter-deep);
+    position: relative;
+    z-index: 2;
+  }
+  .series-tag::before {
+    content: '';
+    width: 32px;
+    height: 2px;
+    background: var(--winter-deep);
+  }
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 64px;
+    line-height: 1.02;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+    margin: 18px 0 14px;
+    position: relative;
+    z-index: 2;
+  }
+  h1 .amp {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--fall-deep);
+  }
+  .subtitle {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 19px;
+    color: var(--ink-soft);
+    max-width: 500px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .meta-strip {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    margin-top: 24px;
+    position: relative;
+    z-index: 2;
+  }
+  .chip {
+    background: rgba(255,255,255,0.7);
+    color: var(--ink);
+    padding: 6px 14px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    border: 1px solid rgba(45, 74, 104, 0.2);
+  }
+  .chip.blue { background: var(--winter); color: white; border-color: var(--winter); }
+
+  /* Intro */
+  .intro {
+    padding: 50px 60px 30px;
+    border-bottom: 1px dashed #d4d9c8;
+  }
+  .intro p {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    max-width: 640px;
+  }
+  .intro p strong { color: var(--fall-deep); }
+
+  /* Season section */
+  .season {
+    padding: 40px 60px;
+    position: relative;
+  }
+  .season-fall {
+    background: linear-gradient(180deg, #fdf6e9 0%, var(--paper) 100%);
+  }
+  .season-winter {
+    background: linear-gradient(180deg, var(--paper) 0%, #ecf3f9 100%);
+  }
+  .season-head {
+    display: flex;
+    align-items: baseline;
+    gap: 18px;
+    margin-bottom: 28px;
+  }
+  .season-num {
+    font-family: 'Caveat', cursive;
+    font-size: 60px;
+    line-height: 1;
+    color: var(--fall);
+    font-weight: 700;
+  }
+  .season-winter .season-num { color: var(--winter); }
+  .season-title {
+    font-family: 'Fraunces', serif;
+    font-size: 42px;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1;
+    letter-spacing: -0.01em;
+  }
+  .season-title .icon {
+    display: inline-block;
+    margin-right: 10px;
+  }
+  .season-sub {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 16px;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+
+  .checklist {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-top: 12px;
+  }
+  .check {
+    background: var(--paper);
+    border: 1px solid #e5e0d0;
+    border-radius: 12px;
+    padding: 22px 24px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    transition: all 0.2s;
+    box-shadow: 0 2px 0 #e5e0d0;
+  }
+  .season-winter .check { border-color: #cdd8e2; box-shadow: 0 2px 0 #cdd8e2; }
+  .check:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 #d9c7a8, 0 8px 20px -10px rgba(184, 85, 31, 0.25);
+  }
+  .season-winter .check:hover {
+    box-shadow: 0 6px 0 #b6c7d6, 0 8px 20px -10px rgba(45, 74, 104, 0.25);
+  }
+  .check-box {
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    border: 2px solid var(--fall);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+    background: #fdf6e9;
+  }
+  .season-winter .check-box { border-color: var(--winter); background: #ecf3f9; }
+  .check-box svg { width: 16px; height: 16px; }
+  .check-content h4 {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 17px;
+    color: var(--ink);
+    line-height: 1.2;
+    margin-bottom: 4px;
+  }
+  .check-content p {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+
+  /* Note */
+  .note {
+    margin: 20px 0 0;
+    padding: 20px 26px;
+    background: #ecf3f9;
+    border-left: 4px solid var(--winter);
+    border-radius: 4px;
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 16px;
+    color: var(--ink-soft);
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .note-mark {
+    font-family: 'Caveat', cursive;
+    font-style: normal;
+    font-weight: 700;
+    color: var(--winter-deep);
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  /* Closing */
+  .closing {
+    padding: 40px 60px 50px;
+    background: var(--winter-deep);
+    background-image:
+      radial-gradient(circle at top right, #4a6b8c 0%, transparent 50%);
+    color: white;
+    text-align: center;
+  }
+  .closing p {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    line-height: 1.5;
+    max-width: 600px;
+    margin: 0 auto 16px;
+  }
+  .closing p strong { color: #f4c886; }
+  .closing .more {
+    display: inline-block;
+    margin-top: 20px;
+    font-family: 'Caveat', cursive;
+    font-size: 22px;
+    color: #f4c886;
+    text-decoration: none;
+    border-bottom: 2px dashed #f4c886;
+    padding-bottom: 2px;
+  }
+
+  /* Footer */
+  .colophon {
+    background: var(--ink);
+    color: #a8b0bd;
+    text-align: center;
+    padding: 20px;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .colophon strong { color: white; }
+
+  @media (max-width: 720px) {
+    .header { padding: 36px 28px 60px; }
+    h1 { font-size: 42px; }
+    .intro, .season, .closing { padding-left: 28px; padding-right: 28px; }
+    .checklist { grid-template-columns: 1fr; }
+    .season-title { font-size: 32px; }
+    .season-num { font-size: 48px; }
+  }
+</style>
+</head>
+<body>
+  <p class="caption">Conversational Script · Member Education · PenFed Car Ownership Series · Companion piece to Spring/Summer guide</p>
+  <div class="page">
+    <div class="header">
+      <!-- Maple leaves -->
+      <svg class="leaf leaf-1" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <path d="M 50 10 L 60 30 L 80 25 L 70 45 L 90 50 L 70 60 L 80 80 L 60 75 L 55 95 L 50 80 L 45 95 L 40 75 L 20 80 L 30 60 L 10 50 L 30 45 L 20 25 L 40 30 Z" fill="#b8551f"/>
+        <path d="M 50 95 L 50 30" stroke="#7a3208" stroke-width="2"/>
+      </svg>
+      <svg class="leaf leaf-2" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <path d="M 50 10 L 60 30 L 80 25 L 70 45 L 90 50 L 70 60 L 80 80 L 60 75 L 55 95 L 50 80 L 45 95 L 40 75 L 20 80 L 30 60 L 10 50 L 30 45 L 20 25 L 40 30 Z" fill="#d98c3c"/>
+      </svg>
+      <svg class="leaf leaf-3" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <path d="M 50 10 L 60 30 L 80 25 L 70 45 L 90 50 L 70 60 L 80 80 L 60 75 L 55 95 L 50 80 L 45 95 L 40 75 L 20 80 L 30 60 L 10 50 L 30 45 L 20 25 L 40 30 Z" fill="#c46b35"/>
+      </svg>
+      <!-- Snowflakes -->
+      <svg class="flake flake-1" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <g stroke="#4a6b8c" stroke-width="4" stroke-linecap="round">
+          <line x1="50" y1="10" x2="50" y2="90"/>
+          <line x1="10" y1="50" x2="90" y2="50"/>
+          <line x1="22" y1="22" x2="78" y2="78"/>
+          <line x1="78" y1="22" x2="22" y2="78"/>
+          <line x1="50" y1="10" x2="42" y2="20"/>
+          <line x1="50" y1="10" x2="58" y2="20"/>
+          <line x1="50" y1="90" x2="42" y2="80"/>
+          <line x1="50" y1="90" x2="58" y2="80"/>
+        </g>
+      </svg>
+      <svg class="flake flake-2" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <g stroke="#2d4a68" stroke-width="5" stroke-linecap="round">
+          <line x1="50" y1="10" x2="50" y2="90"/>
+          <line x1="10" y1="50" x2="90" y2="50"/>
+          <line x1="22" y1="22" x2="78" y2="78"/>
+          <line x1="78" y1="22" x2="22" y2="78"/>
+        </g>
+      </svg>
+      <svg class="flake flake-3" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <g stroke="#4a6b8c" stroke-width="4" stroke-linecap="round">
+          <line x1="50" y1="10" x2="50" y2="90"/>
+          <line x1="10" y1="50" x2="90" y2="50"/>
+          <line x1="22" y1="22" x2="78" y2="78"/>
+          <line x1="78" y1="22" x2="22" y2="78"/>
+        </g>
+      </svg>
+
+      <p class="series-tag">Car Ownership Series · Part 2 of 2</p>
+      <h1>Car Maintenance<br>by Season — <span class="amp">fall &amp; winter.</span></h1>
+      <p class="subtitle">A friendly guide to keeping your ride safe and steady when the temperature drops.</p>
+      <div class="meta-strip">
+        <span class="chip blue">Member Education</span>
+        <span class="chip">5 min read</span>
+        <span class="chip">For all drivers</span>
+      </div>
+    </div>
+
+    <div class="intro">
+      <p>Staying on top of basic maintenance helps protect your vehicle as seasons change. <strong>A few simple checks now can keep you safe all winter long.</strong></p>
+    </div>
+
+    <!-- FALL -->
+    <div class="season season-fall">
+      <div class="season-head">
+        <span class="season-num">01.</span>
+        <div>
+          <p class="season-title">
+            <span class="icon">🍂</span>Fall maintenance
+          </p>
+          <p class="season-sub">The perfect time to prepare — before winter sets in.</p>
+        </div>
+      </div>
+
+      <div class="checklist">
+        <div class="check">
+          <div class="check-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#8a3d10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+          </div>
+          <div class="check-content">
+            <h4>Test your battery</h4>
+            <p>Summer heat and winter cold both strain it — best to know now.</p>
+          </div>
+        </div>
+        <div class="check">
+          <div class="check-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#8a3d10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+          </div>
+          <div class="check-content">
+            <h4>Lights &amp; heat</h4>
+            <p>Test headlights, brake lights, and your defroster before you need them.</p>
+          </div>
+        </div>
+        <div class="check">
+          <div class="check-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#8a3d10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+          </div>
+          <div class="check-content">
+            <h4>Suspension &amp; steering</h4>
+            <p>Have these checked to address wear before winter weather hits.</p>
+          </div>
+        </div>
+        <div class="check">
+          <div class="check-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#8a3d10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+          </div>
+          <div class="check-content">
+            <h4>Tire condition</h4>
+            <p>Inspect for wear and consider all-season or winter tires if needed.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WINTER -->
+    <div class="season season-winter">
+      <div class="season-head">
+        <span class="season-num">02.</span>
+        <div>
+          <p class="season-title">
+            <span class="icon">❄️</span>Winter maintenance
+          </p>
+          <p class="season-sub">Traction, visibility, and engine protection make for safer winter driving.</p>
+        </div>
+      </div>
+
+      <div class="checklist">
+        <div class="check">
+          <div class="check-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#2d4a68" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+          </div>
+          <div class="check-content">
+            <h4>Tire pressure &amp; tread</h4>
+            <p>Cold air drops tire pressure — check more often during cold snaps.</p>
+          </div>
+        </div>
+        <div class="check">
+          <div class="check-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#2d4a68" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+          </div>
+          <div class="check-content">
+            <h4>Antifreeze levels</h4>
+            <p>Make sure they're where they should be to protect your engine.</p>
+          </div>
+        </div>
+        <div class="check">
+          <div class="check-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#2d4a68" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+          </div>
+          <div class="check-content">
+            <h4>Wiper blades</h4>
+            <p>Replace worn blades — winter visibility is everything.</p>
+          </div>
+        </div>
+        <div class="check">
+          <div class="check-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#2d4a68" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+          </div>
+          <div class="check-content">
+            <h4>Emergency kit</h4>
+            <p>Keep blankets, a flashlight, and a small shovel in the trunk — just in case.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="note">
+        <span class="note-mark">P.S.</span>
+        <span>Proper traction, visibility, and engine protection make for added safety in winter driving — these small checks add up.</span>
+      </div>
+    </div>
+
+    <div class="closing">
+      <p>Your vehicle is one of your <strong>biggest investments.</strong></p>
+      <p>Staying on top of seasonal care helps keep it reliable and helps you drive with confidence year-round.</p>
+      <a href="#" class="more">For more tips, visit PenFed.org →</a>
+    </div>
+
+    <div class="colophon">
+      <strong>PenFed Credit Union</strong> · Member Education Series · Part 2 of 2
+    </div>
+  </div>
+</body>
+</html>

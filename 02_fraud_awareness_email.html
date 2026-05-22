@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Do You Know How to Catch a Scam? — PenFed</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a2540;
+    --navy-deep: #051a30;
+    --steel: #1a3a5c;
+    --alert: #d97706;
+    --alert-bright: #f59e0b;
+    --signal: #ffd84d;
+    --ink: #0f172a;
+    --paper: #ffffff;
+    --cream: #f8f5ef;
+    --slate: #475569;
+    --soft: #e2e8f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #1e293b;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(217, 119, 6, 0.08) 0%, transparent 40%),
+      radial-gradient(circle at 80% 70%, rgba(10, 37, 64, 0.6) 0%, transparent 50%);
+    font-family: 'Manrope', sans-serif;
+    color: var(--ink);
+    padding: 40px 20px;
+    min-height: 100vh;
+  }
+
+  .client {
+    max-width: 720px;
+    margin: 0 auto;
+    background: var(--paper);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.4);
+  }
+  .client-bar {
+    background: #1a1a1a;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #999;
+  }
+  .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .dot.r { background: #ff5f57; }
+  .dot.y { background: #febc2e; }
+  .dot.g { background: #28c840; }
+  .client-bar .tag {
+    margin-left: auto;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+  }
+
+  .meta {
+    padding: 22px 36px 18px;
+    border-bottom: 1px solid #f0ece4;
+    background: #fafafa;
+  }
+  .meta-row { display: flex; gap: 14px; font-size: 13px; margin-bottom: 6px; }
+  .meta-row .label { color: #948b7d; min-width: 60px; }
+  .meta-row .val strong { color: var(--navy); font-weight: 700; }
+  .subject {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--ink);
+    margin-top: 10px;
+    line-height: 1.2;
+  }
+  .preheader {
+    font-size: 13px;
+    color: #948b7d;
+    margin-top: 4px;
+    font-style: italic;
+  }
+
+  /* Hero - dramatic dark with warning tone */
+  .hero {
+    background: var(--navy);
+    background-image:
+      radial-gradient(ellipse at top right, rgba(245, 158, 11, 0.25) 0%, transparent 50%),
+      linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 100%);
+    color: white;
+    padding: 60px 50px 70px;
+    position: relative;
+    overflow: hidden;
+  }
+  /* Decorative grid pattern */
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 24px 24px;
+    pointer-events: none;
+  }
+  .alert-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(245, 158, 11, 0.15);
+    border: 1px solid rgba(245, 158, 11, 0.4);
+    padding: 6px 14px;
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--signal);
+    position: relative;
+    z-index: 2;
+  }
+  .alert-badge::before {
+    content: '';
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--signal);
+    box-shadow: 0 0 12px var(--signal);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.85); }
+  }
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-weight: 400;
+    font-size: 56px;
+    line-height: 1.05;
+    margin-top: 24px;
+    letter-spacing: -0.02em;
+    position: relative;
+    z-index: 2;
+  }
+  h1 .accent {
+    color: var(--signal);
+    font-style: italic;
+  }
+  .hero-sub {
+    margin-top: 20px;
+    font-size: 17px;
+    color: rgba(255, 255, 255, 0.75);
+    max-width: 480px;
+    line-height: 1.6;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Hero tagline strip */
+  .strip {
+    background: var(--signal);
+    padding: 18px 50px;
+    color: var(--navy-deep);
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.05em;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .strip svg { flex-shrink: 0; }
+
+  .content {
+    padding: 50px 50px 40px;
+  }
+  .intro {
+    font-size: 17px;
+    line-height: 1.7;
+    color: #334155;
+    margin-bottom: 16px;
+  }
+  .intro strong { color: var(--navy); }
+
+  .tip-grid {
+    margin-top: 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .tip {
+    background: var(--cream);
+    border-left: 4px solid var(--alert);
+    border-radius: 4px;
+    padding: 24px 26px 24px 28px;
+    position: relative;
+    transition: all 0.2s;
+  }
+  .tip:hover {
+    transform: translateX(2px);
+    box-shadow: -4px 0 0 var(--navy);
+  }
+  .tip-num {
+    position: absolute;
+    top: -10px;
+    left: 16px;
+    background: var(--navy);
+    color: white;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    font-family: 'DM Serif Display', serif;
+  }
+  .tip h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--navy);
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+  .tip p {
+    font-size: 15px;
+    line-height: 1.65;
+    color: #475569;
+  }
+
+  /* Final mantra block */
+  .mantra {
+    margin-top: 44px;
+    padding: 36px 30px;
+    background: var(--navy);
+    color: white;
+    text-align: center;
+    border-radius: 6px;
+    position: relative;
+    overflow: hidden;
+  }
+  .mantra::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(circle, rgba(255, 216, 77, 0.15) 0%, transparent 40%);
+  }
+  .mantra-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 32px;
+    letter-spacing: -0.01em;
+    position: relative;
+    z-index: 2;
+  }
+  .mantra-title span {
+    color: var(--signal);
+  }
+  .mantra-sub {
+    margin-top: 12px;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    position: relative;
+    z-index: 2;
+  }
+
+  .footer {
+    background: #f5f3ef;
+    padding: 30px 50px;
+    text-align: center;
+    border-top: 1px solid #e8e3da;
+  }
+  .footer-logo {
+    font-family: 'DM Serif Display', serif;
+    color: var(--navy);
+    font-size: 18px;
+    margin-bottom: 8px;
+  }
+  .footer p {
+    font-size: 11px;
+    color: #948b7d;
+    line-height: 1.6;
+  }
+  .footer a { color: var(--navy); text-decoration: underline; }
+
+  .caption {
+    max-width: 720px;
+    margin: 0 auto 24px;
+    color: #cbd5e1;
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    font-size: 14px;
+    text-align: center;
+    opacity: 0.8;
+  }
+
+  @media (max-width: 700px) {
+    h1 { font-size: 38px; }
+    .hero { padding: 40px 28px 50px; }
+    .strip { padding: 16px 28px; font-size: 13px; }
+    .content { padding: 36px 28px; }
+    .meta { padding: 18px 24px; }
+    .footer { padding: 24px; }
+    .mantra-title { font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+  <p class="caption">Email · Fraud Education · PenFed Member Protection Series</p>
+  <div class="client">
+    <div class="client-bar">
+      <span class="dot r"></span>
+      <span class="dot y"></span>
+      <span class="dot g"></span>
+      <span class="tag">Member Protection · Priority</span>
+    </div>
+    <div class="meta">
+      <div class="meta-row"><span class="label">From</span><span class="val"><strong>PenFed Security Team</strong> &lt;security@penfed.org&gt;</span></div>
+      <div class="meta-row"><span class="label">To</span><span class="val">PenFed Member</span></div>
+      <div class="meta-row"><span class="label">Date</span><span class="val">Member Protection Series · No. 04</span></div>
+      <p class="subject">Do You Know How to Catch a Scam?</p>
+      <p class="preheader">Knowledge is power. Use it to protect what's yours.</p>
+    </div>
+
+    <div class="hero">
+      <span class="alert-badge">Fraud Watch</span>
+      <h1>Catch a scam<br><span class="accent">before</span> it catches you.</h1>
+      <p class="hero-sub">Most scams succeed because of emotional triggers. Here's how to slow down, spot the signals, and stay one step ahead.</p>
+    </div>
+
+    <div class="strip">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <path d="M12 2L2 22h20L12 2zM12 9v5M12 18h.01"/>
+      </svg>
+      Knowledge is power. Use it to protect what's yours.
+    </div>
+
+    <div class="content">
+      <p class="intro">Did you know that <strong>most scams are only successful because of emotional triggers</strong>? Scammers thrive in chaos and moments of uncertainty — like a government shutdown. They know when people are distracted, they're more likely to believe something that isn't true.</p>
+      <p class="intro">Here's how to catch a scam before it catches you.</p>
+
+      <div class="tip-grid">
+        <div class="tip">
+          <div class="tip-num">1</div>
+          <h3>Slow down.</h3>
+          <p>Watch out for messaging pressuring you to "Confirm Your Account" or to "Act Now." Take a moment to double-check the sender's email and don't respond unless you are 100% sure.</p>
+        </div>
+        <div class="tip">
+          <div class="tip-num">2</div>
+          <h3>Too good to be true job offers.</h3>
+          <p>Scammers pose as recruiters offering "remote jobs" or "easy money." These jobs require victims to deposit a check and use the funds to cover office supplies. The check is fake, leaving victims on the hook for losses. If it sounds too good to be true, it is.</p>
+        </div>
+        <div class="tip">
+          <div class="tip-num">3</div>
+          <h3>Check relief scams.</h3>
+          <p>Beware of third parties offering to get you your relief money faster, especially when they ask for personal information. Only trust official ".gov" and ".mil" websites.</p>
+        </div>
+        <div class="tip">
+          <div class="tip-num">4</div>
+          <h3>Protect yourself like a pro.</h3>
+          <p>Never share personal info with anyone. Turn on two-factor authentication. If you suspect fraud, report right away to Reportfraud.ftc.gov.</p>
+        </div>
+      </div>
+
+      <div class="mantra">
+        <p class="mantra-title">Stay <span>Calm</span>. Stay <span>Smart</span>. Stay <span>Secure</span>.</p>
+        <p class="mantra-sub">— PenFed Member Protection</p>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div class="footer-logo">PenFed Credit Union</div>
+      <p>Suspect fraud? Report it to <a href="#">Reportfraud.ftc.gov</a> or call PenFed at 800-247-5626.<br>Federally insured by NCUA.</p>
+    </div>
+  </div>
+</body>
+</html>

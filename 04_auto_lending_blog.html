@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Why Buying Your Car with PenFed Can Make All the Difference</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fafaf7;
+    --paper: #ffffff;
+    --ink: #0e1726;
+    --ink-soft: #2d3748;
+    --muted: #6b7280;
+    --penfed: #002a5c;
+    --penfed-light: #1a4a85;
+    --gold: #c08b32;
+    --road: #1f2937;
+    --soft: #f3f0e8;
+    --rule: #d8d2c2;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    font-family: 'Inter', sans-serif;
+    color: var(--ink);
+    line-height: 1.6;
+  }
+
+  /* Top nav bar - simulates a real website */
+  .nav {
+    background: var(--paper);
+    border-bottom: 1px solid #e5e0d0;
+    padding: 16px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    backdrop-filter: blur(10px);
+    background: rgba(255,255,255,0.92);
+  }
+  .nav-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: 24px;
+    letter-spacing: 0.02em;
+    color: var(--penfed);
+  }
+  .nav-brand span { color: var(--gold); font-style: italic; }
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    font-weight: 500;
+  }
+  .nav-links span:hover { color: var(--gold); cursor: default; }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    padding: 80px 5% 100px;
+    background:
+      radial-gradient(ellipse at top right, rgba(192, 139, 50, 0.08) 0%, transparent 50%),
+      linear-gradient(180deg, #fafaf7 0%, #f3f0e8 100%);
+    overflow: hidden;
+  }
+  /* Decorative road graphic */
+  .hero::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 120px;
+    background:
+      linear-gradient(180deg, transparent 0%, rgba(31, 41, 55, 0.04) 100%);
+  }
+  .hero-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 60px;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+  }
+  .hero-text { }
+  .breadcrumb {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 24px;
+  }
+  .breadcrumb span { color: var(--penfed); font-weight: 600; }
+  .hero-eyebrow {
+    display: inline-block;
+    background: var(--penfed);
+    color: white;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    margin-bottom: 24px;
+    font-weight: 600;
+  }
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    font-size: 62px;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 24px;
+  }
+  h1 .accent {
+    color: var(--gold);
+    font-style: italic;
+    font-weight: 400;
+  }
+  .hero-deck {
+    font-size: 19px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    max-width: 540px;
+    margin-bottom: 32px;
+  }
+  .hero-meta {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .hero-meta .author {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .hero-meta .dot {
+    width: 4px; height: 4px; border-radius: 50%; background: var(--muted);
+  }
+
+  /* Hero illustration */
+  .hero-illo {
+    position: relative;
+    aspect-ratio: 4/5;
+    background:
+      linear-gradient(135deg, #002a5c 0%, #1a4a85 100%);
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 30px 60px -20px rgba(0, 42, 92, 0.4);
+  }
+  .hero-illo svg { width: 100%; height: 100%; }
+  .hero-illo-label {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: white;
+    opacity: 0.7;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+  }
+
+  /* Article body */
+  .article {
+    max-width: 760px;
+    margin: -40px auto 0;
+    background: var(--paper);
+    padding: 80px 80px 60px;
+    border-radius: 8px;
+    box-shadow: 0 20px 60px -20px rgba(0,0,0,0.1);
+    position: relative;
+    z-index: 5;
+  }
+  .article p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    margin-bottom: 24px;
+  }
+  .article p.lead {
+    font-size: 24px;
+    line-height: 1.5;
+    color: var(--ink);
+    font-weight: 500;
+    margin-bottom: 32px;
+  }
+  /* Drop cap on first paragraph */
+  .article .lead::first-letter {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: 84px;
+    line-height: 0.85;
+    float: left;
+    padding: 8px 14px 0 0;
+    color: var(--penfed);
+  }
+
+  .article h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: 34px;
+    line-height: 1.15;
+    color: var(--ink);
+    margin: 48px 0 18px;
+    letter-spacing: -0.01em;
+    position: relative;
+    padding-top: 24px;
+  }
+  .article h2::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 40px;
+    height: 3px;
+    background: var(--gold);
+  }
+  .article strong { color: var(--penfed); font-weight: 600; }
+
+  /* Bottom line callout */
+  .bottom-line {
+    margin: 48px 0 24px;
+    padding: 40px 36px;
+    background: var(--penfed);
+    background-image:
+      radial-gradient(circle at top right, rgba(192, 139, 50, 0.2) 0%, transparent 50%);
+    color: white;
+    border-radius: 6px;
+    position: relative;
+    overflow: hidden;
+  }
+  .bottom-line::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; bottom: 0;
+    width: 4px;
+    background: var(--gold);
+  }
+  .bottom-line h2 {
+    color: white;
+    margin: 0 0 16px;
+    padding-top: 0;
+    font-size: 32px;
+  }
+  .bottom-line h2::before { background: var(--gold); top: -16px; }
+  .bottom-line p {
+    color: rgba(255,255,255,0.92);
+    margin: 0;
+    font-size: 19px;
+    line-height: 1.7;
+  }
+  .bottom-line strong { color: #f0c986; }
+
+  /* CTA */
+  .article-cta {
+    text-align: center;
+    margin: 40px 0 20px;
+    padding-top: 36px;
+    border-top: 1px solid var(--rule);
+  }
+  .article-cta p {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 18px;
+  }
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--penfed);
+    color: white;
+    padding: 16px 36px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: all 0.2s;
+  }
+  .cta:hover { background: var(--ink); transform: translateY(-1px); }
+  .cta svg { transition: transform 0.2s; }
+  .cta:hover svg { transform: translateX(4px); }
+
+  /* Article foot */
+  .article-foot {
+    background: var(--soft);
+    padding: 30px 0 60px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .caption {
+    background: var(--bg);
+    padding: 24px 5% 8px;
+    color: #5a4f43;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 14px;
+    text-align: center;
+    opacity: 0.7;
+  }
+
+  @media (max-width: 900px) {
+    .hero-inner { grid-template-columns: 1fr; gap: 36px; }
+    .hero { padding: 60px 24px 80px; }
+    h1 { font-size: 42px; }
+    .article { padding: 50px 32px; margin: -20px 16px 0; }
+    .article p { font-size: 18px; }
+    .article p.lead { font-size: 20px; }
+    .article h2 { font-size: 26px; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+  <p class="caption">Blog Post · Acquisition Content · PenFed Dealership Partner Content</p>
+
+  <nav class="nav">
+    <div class="nav-brand">PenFed<span> · blog</span></div>
+    <div class="nav-links">
+      <span>Auto</span>
+      <span>Home</span>
+      <span>Cards</span>
+      <span>Save</span>
+      <span>Member Stories</span>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <p class="breadcrumb">Blog · Auto · <span>Buying Guide</span></p>
+        <span class="hero-eyebrow">Auto Lending</span>
+        <h1>Why buying your car with PenFed can make all <span class="accent">the difference.</span></h1>
+        <p class="hero-deck">Better rates. Real people. Upfront clarity. How financing through a credit union changes the entire car-buying experience.</p>
+        <div class="hero-meta">
+          <span class="author">PenFed Editorial</span>
+          <span class="dot"></span>
+          <span>8 min read</span>
+          <span class="dot"></span>
+          <span>Auto Buying Guide</span>
+        </div>
+      </div>
+
+      <div class="hero-illo">
+        <svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg">
+          <!-- Stars/dots backdrop -->
+          <defs>
+            <radialGradient id="glow" cx="50%" cy="40%">
+              <stop offset="0%" stop-color="#c08b32" stop-opacity="0.4"/>
+              <stop offset="100%" stop-color="#c08b32" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="400" height="500" fill="url(#glow)"/>
+          <!-- Road horizon -->
+          <line x1="0" y1="350" x2="400" y2="350" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+          <!-- Road perspective -->
+          <path d="M 150 500 L 200 350 L 250 500 Z" fill="rgba(255,255,255,0.08)"/>
+          <path d="M 195 500 L 200 350 L 205 500 Z" fill="rgba(192,139,50,0.5)"/>
+          <!-- Dashes -->
+          <line x1="200" y1="380" x2="200" y2="400" stroke="#c08b32" stroke-width="3"/>
+          <line x1="200" y1="420" x2="200" y2="448" stroke="#c08b32" stroke-width="3"/>
+          <line x1="200" y1="468" x2="200" y2="500" stroke="#c08b32" stroke-width="3"/>
+          <!-- Car silhouette -->
+          <g transform="translate(120, 300)">
+            <path d="M 10 40 L 30 20 L 50 15 L 110 15 L 130 20 L 150 40 L 150 55 L 10 55 Z" fill="white" opacity="0.95"/>
+            <rect x="35" y="22" width="40" height="18" fill="#002a5c" rx="2"/>
+            <rect x="85" y="22" width="40" height="18" fill="#002a5c" rx="2"/>
+            <circle cx="40" cy="55" r="10" fill="#0e1726"/>
+            <circle cx="40" cy="55" r="4" fill="#c08b32"/>
+            <circle cx="120" cy="55" r="10" fill="#0e1726"/>
+            <circle cx="120" cy="55" r="4" fill="#c08b32"/>
+          </g>
+          <!-- Sun/circle -->
+          <circle cx="300" cy="120" r="60" fill="#c08b32" opacity="0.25"/>
+          <circle cx="300" cy="120" r="35" fill="#c08b32" opacity="0.5"/>
+          <!-- Small mountain shapes -->
+          <path d="M 0 350 L 80 280 L 140 320 L 200 290 L 280 330 L 360 285 L 400 320 L 400 350 Z" fill="rgba(255,255,255,0.1)"/>
+        </svg>
+        <p class="hero-illo-label">— the open road ahead.</p>
+      </div>
+    </div>
+  </section>
+
+  <article class="article">
+    <p class="lead">Buying a car is one of the biggest financial decisions most people make. Between choosing the right vehicle, negotiating the price, and figuring out financing, it's easy to feel overwhelmed before you ever step onto the lot.</p>
+
+    <h2>Start with your budget — not the sales pitch.</h2>
+    <p>With <strong>PenFed</strong>, you can get prequalified or preapproved before you shop. You know what you can comfortably afford, understand your estimated rate and monthly payment upfront, and walk into the dealership prepared.</p>
+    <p>This clarity gives you real buying power when it's time to negotiate.</p>
+
+    <h2>Better rates can mean real savings.</h2>
+    <p>PenFed is <strong>member-owned</strong>, which means our focus is on delivering value. That often translates into competitive auto loan rates and fewer fees.</p>
+    <p>Over the life of a loan, even a small difference in interest can add up to meaningful savings.</p>
+
+    <h2>A faster, simpler buying process.</h2>
+    <p>When you're pre-approved, much of the paperwork is already done before you step foot in the dealership. Instead of sorting through loan options on the spot, you arrive with a clear plan.</p>
+
+    <h2>Guidance from real people.</h2>
+    <p>PenFed members can connect with real people for guidance — not automated agents. Through services like <strong>Car Genius</strong> and <strong>RepairPal</strong>, you can get help evaluating vehicles, understanding repair costs, and making informed decisions long after your purchase.</p>
+
+    <div class="bottom-line">
+      <h2>The bottom line.</h2>
+      <p>When you finance through PenFed, you gain upfront clarity, competitive rates, a faster buying experience, real human guidance, and ongoing protection and education. Because the right financing doesn't just get you on the road — <strong>it helps you move forward with confidence.</strong></p>
+    </div>
+
+    <div class="article-cta">
+      <p>Ready to move forward?</p>
+      <a href="#" class="cta">
+        Get Prequalified Today
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="none">
+          <path d="M1 6H15M15 6L10 1M15 6L10 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+  </article>
+
+  <footer class="article-foot">
+    PenFed Credit Union · Federally Insured by NCUA · Equal Housing Lender
+  </footer>
+</body>
+</html>
